@@ -1,0 +1,31 @@
+name: CI
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/validate_repository.py
+      - run: ruff check spielerplus_mcp packages/client/spielerplus_client tests scripts
+      - run: python -m pytest -q
+      - run: python -m build --outdir dist/client packages/client
+      - run: python -m build --outdir dist/mcp .
+      - name: Install wheels in isolation and test real stdio
+        run: |
+          python -m venv /tmp/spielerplus-wheel-test
+          /tmp/spielerplus-wheel-test/bin/pip install dist/client/*.whl dist/mcp/*.whl pytest
+          mkdir /tmp/spielerplus-tests
+          cp tests/test_stdio.py /tmp/spielerplus-tests/
+          cd /tmp/spielerplus-tests
+          /tmp/spielerplus-wheel-test/bin/spielerplus-mcp </dev/null
+          /tmp/spielerplus-wheel-test/bin/python -m pytest -q test_stdio.py

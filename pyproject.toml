@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spielerplus-mcp"
+version = "0.1.0"
+description = "Read-only SpielerPlus MCP server over local stdio"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["spielerplus-client==0.1.0", "mcp>=1.0,<2", "httpx>=0.27,<1"]
+
+[project.scripts]
+spielerplus-mcp = "spielerplus_mcp.server:main"
+
+[project.urls]
+Repository = "https://github.com/FabusMingAI/spielerplus-mcp"
+Issues = "https://github.com/FabusMingAI/spielerplus-mcp/issues"
+
+[tool.setuptools.packages.find]
+include = ["spielerplus_mcp*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

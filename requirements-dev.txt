@@ -1,0 +1,6 @@
+-e ./packages/client
+-e .
+pytest
+build
+ruff
+pyyaml

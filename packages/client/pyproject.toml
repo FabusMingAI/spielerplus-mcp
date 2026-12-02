@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spielerplus-client"
+version = "0.1.0"
+description = "Shared read-only SpielerPlus calendar and account client"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+dependencies = ["icalendar>=6.3.1,<8", "recurring-ical-events==3.8.2", "beautifulsoup4>=4.13.3,<5", "aiohttp>=3.11,<4"]
+
+[tool.setuptools.packages.find]
+include = ["spielerplus_client*"]
