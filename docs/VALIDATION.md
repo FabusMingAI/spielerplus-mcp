@@ -39,6 +39,14 @@ SpielerPlus errors or tracebacks were found in the startup log check.
 The first readiness probe ran before all entities had loaded. Rechecking after startup
 completed passed; no production code change was needed for that timing condition.
 
+## Live MCP smoke test
+
+The installed MCP/client wheels were started via a real stdio client outside the
+checkout. Private URLs from the existing HA test configuration were supplied only
+in process memory. `list_teams` and `list_events(days_ahead=7)` succeeded for the
+two configured calendars, returning four event records. No private URLs, team names
+or event contents were printed or included in this report.
+
 ## Limits
 
 Synthetic tests cover account failures, redirects and isolation. This migration does
